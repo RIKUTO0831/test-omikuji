@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>伝統おみくじ</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+            margin: 0;
+            background-color: #121212;
+            color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .card {
+            background: #1e1e1e;
+            padding: 50px 40px;
+            border-radius: 12px;
+            border: 1px solid #d4af37;
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.15);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        h1 {
+            color: #d4af37;
+            margin-top: 0;
+            letter-spacing: 2px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+        p {
+            color: #cccccc;
+            margin-bottom: 30px;
+        }
+        #result {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #d4af37;
+            margin: 30px 0;
+            min-height: 90px;
+        }
+        button {
+            background-color: #d4af37;
+            color: #121212;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            background-color: #b5952f;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+        button:active {
+            transform: translateY(2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>伝統おみくじ</h1>
+        <p>精神を統一して、ボタンを押してください。</p>
+        <div id="result">❓</div>
+        <button onclick="drawOmikuji()">おみくじを引く</button>
+    </div>
+
+    <script>
+        function drawOmikuji() {
+            // ここに好きな結果を書き足したり変更したりできます
+            const results = ["大吉 🌟", "中吉 ☀️", "小吉 🌤️", "吉 ☁️", "末吉 ⛅", "凶 🌧️", "大凶 🌩️"];
+            
+            // ランダムに選ぶ仕組み
+            const randomIndex = Math.floor(Math.random() * results.length);
+            
+            // 画面に表示する
+            document.getElementById("result").innerText = results[randomIndex];
+        }
+    </script>
+
+</body>
+</html>
